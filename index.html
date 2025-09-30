@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de ROI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-calculator"></i>
+                <h1>Calculadora de ROI</h1>
+            </div>
+            <button id="exportBtn" class="export-btn">
+                <i class="fas fa-file-export"></i>
+                Exportar
+            </button>
+        </header>
+
+        <main>
+            <section class="card" id="currentScenario">
+                <div class="card-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h2>Cenário atual da empresa</h2>
+                </div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <label for="leadsPerMonth">Leads por mês</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="leadsPerMonth" value="600">
+                            <button class="info-btn" data-tooltip="Número de leads recebidos mensalmente">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="currentAttendanceRate">Taxa de atendimento atual (%)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="currentAttendanceRate" value="50">
+                            <button class="info-btn" data-tooltip="Porcentagem de leads que são atendidos atualmente">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="currentConversionRate">Taxa de conversão atual (%)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="currentConversionRate" value="10">
+                            <button class="info-btn" data-tooltip="Porcentagem de leads atendidos que são convertidos em vendas">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="averageTicket">Ticket médio (R$)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="averageTicket" value="100">
+                            <button class="info-btn" data-tooltip="Valor médio de cada venda">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="costPerLead">Custo por lead (R$)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="costPerLead" value="5">
+                            <button class="info-btn" data-tooltip="Custo médio para adquirir cada lead">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card" id="aiParameters">
+                <div class="card-header">
+                    <i class="fas fa-robot"></i>
+                    <h2>Parâmetros com IA</h2>
+                </div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <label for="aiAttendanceRate">Taxa de atendimento com IA (%)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="aiAttendanceRate" value="95">
+                            <button class="info-btn" data-tooltip="Porcentagem de leads que serão atendidos com a solução de IA">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="aiConversionRate">Taxa de conversão com IA (%)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="aiConversionRate" value="13">
+                            <button class="info-btn" data-tooltip="Porcentagem de leads atendidos que serão convertidos em vendas com a solução de IA">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card" id="investment">
+                <div class="card-header">
+                    <i class="fas fa-coins"></i>
+                    <h2>Investimento</h2>
+                </div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <label for="setupCost">Custo de Setup (R$)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="setupCost" value="4000">
+                            <button class="info-btn" data-tooltip="Custo inicial para implementação da solução">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="monthlyCost">Mensalidade (R$)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="monthlyCost" value="1300">
+                            <button class="info-btn" data-tooltip="Custo mensal da solução">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card results" id="understanding">
+                <div class="card-header">
+                    <i class="fas fa-lightbulb"></i>
+                    <h2>Entendendo o Impacto</h2>
+                </div>
+                <div class="card-body">
+                    <div class="info-message">
+                        <i class="fas fa-info-circle"></i>
+                        <p>Com base nos seus dados atuais, você está atendendo apenas <span id="currentAttendancePercent">50%</span> dos leads que recebe mensalmente.</p>
+                    </div>
+                    <div class="warning-message">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>Isso significa que você está perdendo <span id="lostOpportunities">50%</span> das oportunidades por falta de capacidade de resposta.</p>
+                    </div>
+                    <div class="ai-message">
+                        <i class="fas fa-robot"></i>
+                        <p>Com nossa solução de IA, você pode automatizar até <span id="aiAttendancePercent">95%</span> dos atendimentos, garantindo que nenhum lead fique sem resposta.</p>
+                    </div>
+                    <div class="revenue-message">
+                        <i class="fas fa-chart-line"></i>
+                        <p>O aumento na capacidade de atendimento tem potencial para elevar seu faturamento mensal de <span id="currentRevenue">R$ 3.000,00</span> para <span id="projectedRevenue">R$ 7.410,00</span>.</p>
+                    </div>
+                    <div class="roi-message">
+                        <i class="fas fa-coins"></i>
+                        <p>Com um investimento anual de <span id="annualInvestment">R$ 19.600,00</span>, o retorno estimado é de <span id="roiMultiplier">3.5x</span> em 12 meses.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h3>Vendas/mês (atual)</h3>
+                    <div class="metric-value" id="currentSales">30</div>
+                    <div class="metric-info">
+                        <i class="fas fa-circle-info"></i> Atendimento: <span id="currentAttendanceRateInfo">50%</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <h3>Vendas/mês (com IA)</h3>
+                    <div class="metric-value" id="aiSales">74</div>
+                    <div class="metric-info positive">
+                        <i class="fas fa-arrow-up"></i> +<span id="additionalSales">44</span> vendas
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <h3>Valor recuperado tráfego</h3>
+                    <div class="metric-value" id="recoveredValue">R$ 1.350,00</div>
+                    <div class="metric-info positive">
+                        <i class="fas fa-arrow-up"></i> <span id="recoveredLeads">270</span> leads recuperados
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <h3>Faturamento mensal atual</h3>
+                    <div class="metric-value" id="currentMonthlyRevenue">R$ 3.000,00</div>
+                    <div class="metric-info">
+                        = <span id="currentSalesCalc">30</span> × <span id="averageTicketInfo">R$ 100,00</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <h3>Faturamento total com IA</h3>
+                    <div class="metric-value" id="totalRevenueWithAI">R$ 8.760,00</div>
+                    <div class="metric-info positive">
+                        <i class="fas fa-arrow-up"></i> +<span id="additionalRevenue">R$ 5.760,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="roi-summary">
+                <div class="summary-card">
+                    <h3>Ganho mensal estimado</h3>
+                    <div class="summary-value" id="estimatedMonthlyGain">R$ 5.760,00</div>
+                    <div class="summary-info">Faturamento adicional por mês com atendimento via IA</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Ganho anual estimado</h3>
+                    <div class="summary-value" id="estimatedAnnualGain">R$ 69.120,00</div>
+                    <div class="summary-info">Faturamento adicional ao longo de 12 meses</div>
+                </div>
+                <div class="summary-card highlight">
+                    <h3>ROI Estimado</h3>
+                    <div class="summary-value" id="estimatedROI">3.5x</div>
+                    <div class="summary-info">Retorno sobre o investimento no primeiro ano</div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2023 Calculadora de ROI. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
